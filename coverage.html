@@ -59,9 +59,11 @@
 				
 				<option value="file1">github.com/peyton-spencer/caseconv/bytcase/snake.go (100.0%)</option>
 				
-				<option value="file2">github.com/peyton-spencer/caseconv/strcase/camel.go (100.0%)</option>
+				<option value="file2">github.com/peyton-spencer/caseconv/cases.go (0.0%)</option>
 				
-				<option value="file3">github.com/peyton-spencer/caseconv/strcase/snake.go (100.0%)</option>
+				<option value="file3">github.com/peyton-spencer/caseconv/strcase/camel.go (100.0%)</option>
+				
+				<option value="file4">github.com/peyton-spencer/caseconv/strcase/snake.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -284,7 +286,57 @@ func contains(s byte, ignore []byte) bool <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file2" style="display: none">/*
+		<pre class="file" id="file2" style="display: none">package caseconv
+
+import (
+        "github.com/peyton-spencer/caseconv/bytcase"
+        "github.com/peyton-spencer/caseconv/strcase"
+)
+
+type Case uint8
+
+const (
+        CaseSnake Case = iota
+        CaseSnakeScreaming
+        CaseCamel
+        CaseKebab
+        CaseKebabScreaming
+)
+
+func (c Case) StrCase(s string) string <span class="cov0" title="0">{
+        switch c </span>{
+        case CaseSnake:<span class="cov0" title="0">
+                return strcase.ToSnake(s)</span>
+        case CaseSnakeScreaming:<span class="cov0" title="0">
+                return strcase.ToScreamingSnake(s)</span>
+        case CaseCamel:<span class="cov0" title="0">
+                return strcase.ToCamel(s)</span>
+        case CaseKebab:<span class="cov0" title="0">
+                return strcase.ToKebab(s)</span>
+        case CaseKebabScreaming:<span class="cov0" title="0">
+                return strcase.ToScreamingKebab(s)</span>
+        }
+        <span class="cov0" title="0">return s</span>
+}
+
+func (c Case) BytCase(s []byte) []byte <span class="cov0" title="0">{
+        switch c </span>{
+        case CaseSnake:<span class="cov0" title="0">
+                return bytcase.ToSnake(s)</span>
+        case CaseSnakeScreaming:<span class="cov0" title="0">
+                return bytcase.ToScreamingSnake(s)</span>
+        case CaseCamel:<span class="cov0" title="0">
+                return bytcase.ToCamel(s)</span>
+        case CaseKebab:<span class="cov0" title="0">
+                return bytcase.ToKebab(s)</span>
+        case CaseKebabScreaming:<span class="cov0" title="0">
+                return bytcase.ToScreamingKebab(s)</span>
+        }
+        <span class="cov0" title="0">return s</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">/*
  * The MIT License (MIT)
  *
  * Copyright (c) 2015 Ian Coleman
@@ -369,7 +421,7 @@ func ToLowerCamel(s string) string <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">/*
+		<pre class="file" id="file4" style="display: none">/*
  * The MIT License (MIT)
  *
  * Copyright (c) 2015 Ian Coleman
